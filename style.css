@@ -1,0 +1,412 @@
+/* =========================================================
+   Lil Durk Fan Site - style.css (the only stylesheet)
+   ========================================================= */
+
+/* ===== 1. FONTS & COLOR VARIABLES ===== */
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap");
+
+:root {
+  --bg: #0d0d0f;
+  --panel: #18181d;
+  --panel-light: #222229;
+  --red: #b3122e;
+  --red-dark: #7d0c20;
+  --gold: #d4a537;
+  --text: #f2f2f2;
+  --muted: #b3b3bd;
+  --heading-font: "Oswald", "Arial Narrow", Arial, sans-serif;
+  --body-font: "Inter", "Segoe UI", Arial, sans-serif;
+  --radius: 10px;
+}
+
+/* ===== 2. BASE STYLES ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+h1 { font-size: 3rem; margin-bottom: 1rem; }
+
+h2 {
+  font-size: 2rem;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 3px solid var(--red);
+  display: inline-block;
+}
+
+h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+
+p { margin-bottom: 1rem; }
+
+a { color: var(--gold); }
+
+img { max-width: 100%; display: block; }
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.accent { color: var(--red); }
+
+.content-section { padding: 3rem 0; }
+
+/* ===== 3. HEADER & NAVIGATION (flexbox) ===== */
+.site-header {
+  background-color: #000;
+  border-bottom: 3px solid var(--red);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.logo {
+  font-family: var(--heading-font);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.logo span { color: var(--red); }
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.5rem 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-links a:hover {
+  background-color: var(--panel-light);
+  color: var(--gold);
+}
+
+.nav-links a.active {
+  background-color: var(--red);
+  color: #fff;
+}
+
+/* ===== 4. HOME PAGE ===== */
+.hero {
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--bg) 65%);
+  padding: 4rem 0;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-text { flex: 1; }
+
+.hero-img {
+  flex: 0 0 300px;
+  width: 300px;
+  height: 420px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+  border: 4px solid var(--red);
+  box-shadow: 0 0 40px rgba(179, 18, 46, 0.5);
+}
+
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.button {
+  display: inline-block;
+  background-color: var(--gold);
+  color: #000;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  transition: transform 0.2s;
+}
+
+.button:hover { transform: translateY(-3px); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.fact-card {
+  background-color: var(--panel);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.fact-list { list-style: none; }
+
+.fact-list li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--panel-light);
+}
+
+.fact-list li:last-child { border-bottom: none; }
+
+.fact-list strong { color: var(--gold); }
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.mini-card {
+  background-color: var(--panel);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.mini-card p { color: var(--muted); margin-bottom: 0; }
+
+/* ===== 5. PAGE BANNERS (Discography & Favorites) ===== */
+.page-banner {
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--bg) 70%);
+  padding: 3rem 0;
+}
+
+.page-banner p { max-width: 650px; color: var(--muted); }
+
+.banner-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.banner-img {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+  border: 4px solid var(--red);
+  box-shadow: 0 0 30px rgba(179, 18, 46, 0.5);
+}
+
+
+/* ===== 6. DISCOGRAPHY: ALBUM GRID ===== */
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.album-card {
+  background-color: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.album-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(179, 18, 46, 0.4);
+}
+
+.album-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.album-card figcaption { padding: 1.25rem; }
+
+.album-card figcaption p:last-child { color: var(--muted); margin-bottom: 0; }
+
+.album-year {
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== 7. TABLE ===== */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--panel);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 0.75rem;
+  font-style: italic;
+}
+
+th, td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--panel-light);
+}
+
+th {
+  background-color: var(--red);
+  color: #fff;
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+tbody tr:nth-child(even) { background-color: #1d1d23; }
+
+tbody tr:hover { background-color: var(--panel-light); }
+
+.highlight-row td { color: var(--gold); font-weight: 600; }
+
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ===== 8. TOP 5 FAVORITES: ORDERED LIST ===== */
+.favorites {
+  list-style: none;
+  counter-reset: rank;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.fav-card {
+  counter-increment: rank;
+  position: relative;
+  background-color: var(--panel);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.5rem 6rem;
+  border-left: 4px solid var(--gold);
+}
+
+.fav-card::before {
+  content: counter(rank);
+  position: absolute;
+  left: 1.5rem;
+  top: 1.25rem;
+  font-family: var(--heading-font);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--red);
+  line-height: 1;
+}
+
+.feat {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-transform: none;
+}
+
+.fav-meta {
+  color: var(--gold);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.fav-card p:last-child { margin-bottom: 0; }
+
+/* ===== 9. FOOTER ===== */
+.site-footer {
+  background-color: #000;
+  border-top: 3px solid var(--red);
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p { margin-bottom: 0.5rem; }
+
+.sources strong { color: var(--gold); }
+
+/* ===== 10. MOBILE (screens 768px and smaller) ===== */
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; }
+
+  .header-inner,
+  .hero-inner,
+  .banner-flex {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .header-inner { gap: 0.75rem; }
+
+  .nav-links { flex-wrap: wrap; justify-content: center; }
+
+  .hero-img { width: 220px; flex-basis: auto; }
+
+  .two-col { grid-template-columns: 1fr; }
+
+  .page-banner p { margin: 0 auto 1rem; }
+
+  .fav-card { padding-left: 4.5rem; }
+
+  .fav-card::before { left: 1rem; font-size: 2.4rem; }
+}
+
+
+
+
+uploaded the pic of lil durk
+made his actual album covers the album cover
+changed the hyperlinks in the nav bar to where they are all connected
+added pics of lil durk on the album page
+
